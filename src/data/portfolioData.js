@@ -24,11 +24,11 @@ export const PROFILE = {
     '팀의 속도와 완성도를 높이는 신입 개발자입니다.',
   ],
   aboutBody:
-    '정보통신전자공학 전공과 차량통신 복수전공을 통해 네트워크와 시스템의 기반을 다졌고, Java 풀스택 과정을 수료하며 실시간 통신(WebSocket, LiveKit)과 클라우드 배포까지 직접 부딪히며 서비스를 완성해 왔습니다. 코드를 잘 짜는 것을 넘어, 팀원이 읽기 편하고 함께 유지보수하기 좋은 구조를 고민합니다.',
+    '정보통신 • 전자공학과 전공과 차세대통신융합 복수전공을 통해 네트워크와 시스템의 기반을 다졌고, Java 풀스택 과정을 수료하며 실시간 통신(WebSocket, LiveKit)과 클라우드 배포까지 직접 부딪히며 서비스를 완성해 왔습니다. 코드를 잘 짜는 것을 넘어, 팀원이 읽기 편하고 함께 유지보수하기 좋은 구조를 고민합니다.',
   aboutFacts: [
     { label: 'NAME', value: '서현수 · Seo Hyunsu (2001)' },
-    { label: 'MAJOR', value: '대전대학교 정보통신전자공학 전공' },
-    { label: 'DOUBLE MAJOR', value: 'DSC 공유대학 차량통신 복수전공' },
+    { label: 'MAJOR', value: '대전대학교 정보통신 • 전자공학과' },
+    { label: 'DOUBLE MAJOR', value: 'DSC 공유대학 차세대통신융합전공' },
     { label: 'CERTIFICATE', value: 'SQLD · 정보처리기사 (필기)' },
     {
       label: 'EDUCATION',
@@ -65,6 +65,8 @@ export const IMAGES = {
   projectSilhouetteMatching: '/images/project-silhouette-matching.webp',
   projectSilhouetteLive: '/images/project-silhouette-live.webp',
   projectZzannae: '/images/project-zzannae.jpg',
+  projectV2Db: '/images/project-v2-db.png',
+  projectV2Load: '/images/project-v2-load.png',
 };
 
 export const SKILL_GROUPS = [
@@ -154,13 +156,17 @@ export const PROJECTS = [
       'Zustand',
       'Axios',
       'Spring Boot (Java 21)',
+      'Spring Security (JWT)',
+      'Spring AI',
       'MyBatis',
-      'JWT',
       'Maven',
       'Oracle',
       'WebSocket (STOMP)',
       'LiveKit (SFU)',
       'Python AI Server',
+      'SightEngine',
+      'Solapi',
+      'Kakao Maps API',
       'Nginx',
       'GCP (Compute Engine · Cloud Storage)',
       'Firebase Hosting',
@@ -170,19 +176,23 @@ export const PROJECTS = [
     roles: [
       {
         title: 'Git 관리자',
-        detail: '협업 컨벤션 문서 작성, 브랜치 전략 관리, PR 리뷰 및 머지 총괄',
-      },
-      {
-        title: '이상형 매칭 알고리즘 개발',
-        detail: '사용자가 입력한 이상형 조건을 기반으로 추천 프로필 리스트를 구성하는 매칭 로직 구현',
+        detail: '협업 컨벤션(커밋·브랜치·PR 규칙) 문서화, Fork 기반 PR 리뷰 및 머지 총괄',
       },
       {
         title: '라이브 방송 기능 개발',
-        detail: 'LiveKit(SFU) 연동 기반 실시간 영상 스트리밍 구현',
+        detail: 'LiveKit(SFU) 기반 1:N 라이브 방송 구현 — 방송 목록, 실시간 채팅, 강퇴·차단, 1080p 송출',
       },
       {
-        title: '대시보드 구현',
-        detail: '서비스 주요 지표 및 관리 대시보드 개발',
+        title: '이상형 매칭 · 블라인드 채팅',
+        detail: '이상형 조건 기반 양방향 점수 매칭, 블라인드 채팅(타이머, GO/STOP 투표, AI 추천답변) 구현',
+      },
+      {
+        title: '관리자 대시보드 · 내 주변 추천',
+        detail: '관리자 주간 통계 대시보드(Recharts), 주소지 기반 내 주변 추천 구현',
+      },
+      {
+        title: '배포 구성',
+        detail: 'Firebase Hosting 프론트엔드 배포 설정, GitHub Actions 배포 워크플로우 구성',
       },
     ],
     links: [
@@ -218,19 +228,91 @@ export const PROJECTS = [
           'Nginx location 설정에 proxy_http_version 1.1과 Upgrade·Connection 헤더 전달을 추가하고, 연결 유지를 위해 proxy_read_timeout을 늘려 WSS 연결을 안정화했습니다.',
       },
       {
-        heading: 'Case 03. 라이브 방송 시청자 수 불일치',
+        heading: 'Case 03. 방송자 새로고침 시 라이브 방송이 즉시 종료되는 문제',
         problem:
-          '시청자가 퇴장 버튼 없이 브라우저 탭을 닫거나 네트워크가 끊기면, 실제로는 나간 시청자가 목록과 시청자 수에 그대로 남아 있었습니다. 이 때문에 최대 인원(50명) 제한에도 걸려 새 시청자가 입장하지 못하는 문제가 생겼습니다.',
+          '방송자가 새로고침하거나 창을 닫는 순간 방송이 바로 종료되어, 잠깐의 실수나 네트워크 끊김에도 시청자 전원이 방송에서 나가게 되는 문제가 있었습니다.',
         cause:
-          '퇴장 처리가 프론트엔드의 "나가기" 요청에만 의존하고 있어, 브라우저가 비정상 종료되면 서버가 퇴장을 알 수 없어 LIVE_VIEWER 데이터가 정리되지 않았습니다.',
+          '페이지를 떠날 때 프론트엔드가 종료 API를 바로 호출하고 있어, 의도한 종료와 일시적인 연결 끊김을 구분하지 못했습니다.',
         solution:
-          'LiveKit 서버가 보내는 participant_left Webhook을 받아 해당 시청자의 LIVE_VIEWER 데이터를 삭제하고 시청자 수를 다시 계산하도록 바꿔, 퇴장 판단을 클라이언트가 아닌 미디어 서버 기준으로 일원화했습니다.',
+          '연결이 끊겨도 종료 API를 호출하지 않도록 바꾸고, LiveKit 웹훅으로 방송자 연결 끊김을 기록한 뒤 스케줄러가 60초 넘게 돌아오지 않은 방송만 종료하도록 변경했습니다. 즉시 종료는 "방송 종료" 버튼으로만 하도록 해, 1분 안에 재접속하면 방송이 그대로 이어집니다.',
+      },
+    ],
+  },
+  {
+    id: 'silhouette-v2',
+    index: '02',
+    title: 'Silhouette v2',
+    subtitleKo: '이상형 매칭 고도화',
+    period: '2026.12.03 ~ 2026.12.11 · 개인 프로젝트 (리팩토링 · 고도화)',
+    summary:
+      '대기자마다 3초 주기로 실행되던 이상형 매칭 후보 조회를 5초 주기 일괄 매칭 구조로 전환해, 대기자 1,000명 기준 DB 부하를 99.9% 줄인 성능 고도화 프로젝트',
+    images: [
+      {
+        src: IMAGES.projectV2Db,
+        alt: '대기자 수에 따른 DB 사용률 개선 전후 비교 그래프',
+        caption: '대기자 수별 DB 사용률 (개선 전 · 후)',
+        fit: 'contain',
+      },
+      {
+        src: IMAGES.projectV2Load,
+        alt: '실제 부하 시험에서 DB CPU와 응답 시간을 비교한 그래프',
+        caption: '실제 부하 시험 — DB CPU · 응답 시간',
+        fit: 'contain',
+      },
+    ],
+    techStack: [
+      'Java 21',
+      'Spring Boot (@Scheduled)',
+      'MyBatis',
+      'WebSocket (STOMP)',
+      'Oracle (Index Tuning)',
+      'JUnit 5',
+    ],
+    roles: [
+      {
+        title: '일괄 매칭 구조 전환',
+        detail:
+          '대기자별 3초 폴링 후보 조회를 스케줄러 기반 5초 주기 일괄 매칭으로 변경 (DB 조회 2회 + 서버 메모리 점수 계산)',
+      },
+      {
+        title: '코드 리팩토링',
+        detail:
+          'SQL에 있던 점수 계산·짝짓기를 IdealScoreCalculator·IdealPairMatcher로 분리, 단위 테스트 14개 → 29개 확대',
+      },
+      {
+        title: '실시간 알림 · DB 개선',
+        detail:
+          '3초 폴링을 WebSocket 실시간 매칭 알림으로 변경, IDEAL_TYPE(LOGIN_ID) 인덱스 추가, 대기 시간을 서버 메모리 대신 DB 시각 기준으로 계산',
+      },
+      {
+        title: '성과',
+        detail:
+          '대기자 1,000명 기준 DB 사용률 430% → 0.32%, 실제 부하 시험 응답 p95 9.6초 → 2.7ms, 대기자 1만 명에서도 DB 사용률 2.4%',
+      },
+    ],
+    links: [
+      {
+        label: 'Report',
+        href: 'https://github.com/dongjin0503/Silhouette/tree/version2/hyeonsu-ideal-batch-matching/docs/version2/ideal-batch-matching',
+        primary: true,
+      },
+    ],
+    hasArchitecture: false,
+    troubleshooting: [
+      {
+        heading: 'Case 01. 동시 매칭 시 교착(ORA-00060)과 선점 충돌',
+        problem:
+          '여러 대기자가 동시에 서로를 매칭하면서 교착(ORA-00060)과 "다른 사람이 먼저 데려감" 상황이 발생해, 최대 3회 재시도 로직이 서비스 코드를 복잡하게 만들었습니다.',
+        cause:
+          '대기자마다 각자 최고점 상대를 찾아 선점하는 구조라, 같은 상대를 두고 여러 트랜잭션이 동시에 경쟁했습니다.',
+        solution:
+          '스케줄러가 대기자 전체의 점수를 한 번에 계산하고 점수가 높은 쌍부터 한 곳에서 순서대로 확정하도록 바꿔, 경쟁 자체를 없애고 재시도·교착 처리 로직을 제거했습니다.',
       },
     ],
   },
   {
     id: 'zzannae',
-    index: '02',
+    index: '03',
     title: '짠내맵',
     subtitleKo: 'Zzannae Map',
     // [수정] 실제 프로젝트 기간으로 교체하세요
@@ -253,16 +335,18 @@ export const PROJECTS = [
     ],
     roles: [
       {
-        title: '북마크 & 참여 기록',
-        detail: '관심 업소 저장 및 모임 참여 이력 조회 기능 구현',
-      },
-      {
         title: '모임 실시간 채팅',
-        detail: 'WebSocket(STOMP) 기반 실시간 채팅방 구축 및 메시지 송수신 처리',
+        detail: 'Spring WebSocket과 STOMP.js 기반 모임별 실시간 채팅 통신 구현',
       },
       {
         title: '자유게시판',
-        detail: '게시글 CRUD, 검색 및 페이징 기능 구현',
+        detail:
+          '카테고리(자유·정보·질문)별 게시글 작성 및 검색 기능 구현, 첨부파일 업로드 처리, 댓글·대댓글 및 게시물 추천 기능 구현',
+      },
+      {
+        title: '마이페이지 활동 기록',
+        detail:
+          '작성한 게시글, 참여한 챌린지, 북마크한 파티글·챌린지 등 마이페이지 활동 기록 조회 기능 구현',
       },
     ],
     links: [
@@ -275,7 +359,16 @@ export const PROJECTS = [
     hasArchitecture: false,
     troubleshooting: [
       {
-        heading: 'Case 01. 코드 병합 후 한글 인코딩 깨짐 현상',
+        heading: 'Case 01. 팀원별 개별 DB로 인한 통합 시 스키마 불일치',
+        problem:
+          '팀원마다 각자의 DB로 개발하다가 통합하는 과정에서 테이블과 컬럼 구조가 서로 맞지 않아 기능이 정상 동작하지 않았습니다.',
+        cause:
+          '개발 중 DB 변경 이력을 기록하거나 공유하지 않아, 누가 어떤 테이블·컬럼을 바꿨는지 추적할 수 없었습니다.',
+        solution:
+          '팀원별 변경 내역을 대조·정리해 하나의 스키마로 통합하고, 이후에는 DB를 변경할 때마다 변경 이력을 즉시 기록·공유하는 방식으로 개선했습니다.',
+      },
+      {
+        heading: 'Case 02. 코드 병합 후 한글 인코딩 깨짐 현상',
         problem:
           'Git 병합 이후 여러 JSP 및 Java 파일의 한글 문자열이 전부 깨져 화면과 주석이 정상 표시되지 않았습니다.',
         cause:
@@ -284,7 +377,7 @@ export const PROJECTS = [
           '손상된 파일 10개를 커밋 이력 기반으로 복구하고, IDE·Tomcat·프로젝트 전체 인코딩 설정을 UTF-8로 통일해 재발을 막았습니다.',
       },
       {
-        heading: 'Case 02. 실시간 채팅 XSS 취약점 대응',
+        heading: 'Case 03. 실시간 채팅 XSS 취약점 대응',
         problem:
           '실시간 채팅 입력창에 HTML 태그나 스크립트를 입력하면 그대로 DOM에 렌더링되어 실행되는 XSS 취약점을 발견했습니다.',
         cause:
@@ -299,27 +392,63 @@ export const PROJECTS = [
 // [수정] History (로드맵) 데이터 — 항목을 추가/수정하면 자동으로 화면에 반영됩니다.
 export const HISTORY_ITEMS = [
   {
+    period: '2026.12',
+    category: 'CERTIFICATE',
+    title: 'SQLD (SQL 개발자)',
+    org: '한국데이터산업진흥원',
+  },
+  {
     period: '2026.06 ~ 2026.12',
     category: 'BOOTCAMP',
     title: 'Java 풀스택 & 생성형 AI 서비스 개발 과정',
     org: '한국정보교육원',
   },
   {
-    period: '2025.02 ~ 2025.12',
+    period: '2025.11',
+    category: 'AWARD',
+    title: '학과 캡스톤디자인 경진대회 우수상',
+    org: '대전대학교',
+  },
+  {
+    period: '2025.11',
+    category: 'AWARD',
+    title: '초중고대 연합 창업경진대회 우수상',
+    org: '대전대학교',
+  },
+  {
+    period: '2025.09',
+    category: 'CERTIFICATE',
+    title: '정보처리기사 (필기)',
+    org: '한국산업인력공단',
+  },
+  {
+    period: '2025.07',
+    category: 'PROGRAM',
+    title: 'CO-WEEK ACADEMY',
+    org: '사물인터넷 혁신융합대학사업단',
+  },
+  {
+    period: '2025.06',
+    category: 'SCHOLARSHIP',
+    title: '성적우수장학',
+    org: '대전대학교',
+  },
+  {
+    period: '2025.02 ~ 2026.01',
     category: 'LEADERSHIP',
     title: '학생회장',
-    org: '정보통신전자공학과 학생회',
+    org: '정보통신 • 전자공학과 학생회',
   },
   {
     period: '2024.03 ~ 2026.02',
     category: 'DOUBLE MAJOR',
-    title: 'DSC 공유대학 차량통신 복수전공',
+    title: 'DSC 공유대학 차세대통신융합전공',
     org: '대전·세종·충남 지역혁신플랫폼 공유대학',
   },
   {
     period: '2020.03 ~ 2026.02',
     category: 'UNIVERSITY',
-    title: '정보통신전자공학 전공',
+    title: '정보통신 • 전자공학과',
     org: '대전대학교',
   },
 ];

@@ -3,7 +3,7 @@ import { PROJECTS } from '../data/portfolioData';
 import SilhouetteArchitecture from './SilhouetteArchitecture';
 import Accordion from './Accordion';
 
-function BrowserMockup({ src, alt, loading = 'lazy' }) {
+function BrowserMockup({ src, alt, loading = 'lazy', fit }) {
   return (
     <div className="mockup-stage">
       <div className="mockup-window">
@@ -13,7 +13,12 @@ function BrowserMockup({ src, alt, loading = 'lazy' }) {
           <span className="mockup-dot" />
         </div>
         <div className="mockup-screen">
-          <img src={src} alt={alt} loading={loading} />
+          <img
+            src={src}
+            alt={alt}
+            loading={loading}
+            className={fit === 'contain' ? 'mockup-img-contain' : undefined}
+          />
         </div>
       </div>
     </div>
@@ -47,6 +52,7 @@ export default function ProjectsSection() {
                           src={media.src}
                           alt={media.alt}
                           loading={idx === 0 ? 'eager' : 'lazy'}
+                          fit={media.fit}
                         />
                         {media.caption && (
                           <figcaption className="project-media-caption">
