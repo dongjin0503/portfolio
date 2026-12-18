@@ -465,6 +465,31 @@ export const HISTORY_ITEMS = [
   },
 ];
 
+// [추가] History 하단 - 전공 외 이력사항 (아르바이트 · 사회경험)
+export const EXTRA_EXPERIENCE = [
+  {
+    period: '2024.07 ~ 2025.01',
+    title: '대전 지역 단기 행사',
+    detail: '한우숯불구이축제, 중앙시장 야시장 등',
+    role: '행사 현장 운영 보조',
+  },
+  {
+    period: '2023.12 ~ 2024.02',
+    title: '샤니 (SHANY)',
+    role: '제빵용 충전물(잼·소스류) 제조 및 배합 보조',
+  },
+  {
+    period: '2023.06 ~ 2023.08',
+    title: '샤니 (SHANY)',
+    role: '상하차, 컨베이어 레일 분류 및 적재',
+  },
+  {
+    period: '2022.11 ~ 2023.01',
+    title: '빨봉분식 노량진점',
+    role: '조리 및 홀 서빙',
+  },
+];
+
 // [수정] Vision 키워드 카드 3개
 export const VISION_CARDS = [
   {

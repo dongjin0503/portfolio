@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { HISTORY_ITEMS } from '../data/portfolioData';
+import { HISTORY_ITEMS, EXTRA_EXPERIENCE } from '../data/portfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -76,6 +76,27 @@ export default function HistorySection() {
               </li>
             ))}
           </ol>
+        </div>
+
+        <div className="extra-experience" aria-labelledby="extra-experience-heading">
+          <div className="extra-experience-head">
+            <span className="extra-experience-eyebrow">BEYOND MAJOR</span>
+            <h3 id="extra-experience-heading" className="extra-experience-title">전공 외 이력사항</h3>
+          </div>
+          <ul className="extra-experience-list">
+            {EXTRA_EXPERIENCE.map((item) => (
+              <li className="extra-experience-item" key={`${item.period}-${item.title}`}>
+                <div className="extra-experience-main">
+                  <span className="extra-experience-name">
+                    {item.title}
+                    {item.detail && <span className="extra-experience-detail"> ({item.detail})</span>}
+                  </span>
+                  <span className="extra-experience-role">{item.role}</span>
+                </div>
+                <time className="extra-experience-period">{item.period}</time>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
