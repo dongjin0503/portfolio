@@ -29,14 +29,14 @@ export const PROFILE = {
     { label: 'NAME', value: '서현수 · Seo Hyunsu (2001)' },
     { label: 'MAJOR', value: '대전대학교 정보통신 • 전자공학과' },
     { label: 'DOUBLE MAJOR', value: 'DSC 공유대학 차세대통신융합전공' },
-    { label: 'CERTIFICATE', value: 'SQLD · 정보처리기사 (필기)' },
+    { label: 'CERTIFICATE', value: '정보처리기사 · SQLD' },
     {
       label: 'EDUCATION',
       value: 'Java 풀스택 & 생성형 AI 서비스 개발 과정 수료 (한국정보교육원)',
     },
   ],
   contactSubtitle: [
-    
+
     '편하게 연락해 주시면 빠르게 회신드리겠습니다.',
   ],
 };
@@ -391,6 +391,18 @@ export const PROJECTS = [
 
 // [수정] History (로드맵) 데이터 — 항목을 추가/수정하면 자동으로 화면에 반영됩니다.
 export const HISTORY_ITEMS = [
+  {
+    period: '2026.12',
+    category: 'CERTIFICATE',
+    title: '정보처리기사',
+    org: '한국산업인력공단',
+  },
+  {
+    period: '2026.12',
+    category: 'AWARD',
+    title: '기업 프로젝트 장려상 (Silhouette)',
+    org: '한국정보교육원',
+  },
   {
     period: '2026.12',
     category: 'CERTIFICATE',
